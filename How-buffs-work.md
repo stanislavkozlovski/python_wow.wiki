@@ -32,7 +32,7 @@ Whenever a buff is applied, the Character's `def add_buff(self, buff: Buff):` is
 `def _apply_buff(self, buff: Buff):
 """ Add the buff to the character's stats"""
 buff_attributes = buff.get_buffed_attributes()  # type: dict`  
-It gets the Buff's buff_amounts dictionary, with all the unecessary (emptry) key/value pairs removed.
+It gets the Buff's buff_amounts dictionary, with all the unecessary (empty) key/value pairs removed, iterates through it and increases the appropriate Character stats.
 
 `       # iterate through the buffed attributes and apply them to the character
         for buff_type, buff_amount in buff_attributes.items():
@@ -45,4 +45,9 @@ It gets the Buff's buff_amounts dictionary, with all the unecessary (emptry) key
             elif buff_type == "armor":
                 self.armor += buff_amount`
 
+The buff stays active until it's active turns expire. On the end of each turn, the character's 
+`def end_turn_update(self):` method is called, which (currently) goes through every buff we have active and lowers it's duration by 1. If the duration is 0 or less (it has expired) we call the `def remove_buff(self, buff:Buff):` method.  
+`remove_buff` deletes the buff entry in the character's `self.buffs` dictionary and calls the `_deapply_buff` method.
+
+`_deapply_buff` is the same as `apply_buff` only difference is it removes the appropriate amounts.
 
