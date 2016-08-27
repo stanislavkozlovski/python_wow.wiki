@@ -24,5 +24,24 @@ Class Buff has a dictionary, which holds the amount each stat is increased by:
 
 Said dictionary is filled from the `def _manage_buff_types(self, buff_list: list):` function which is called in __init__.
 
+# How it gets applied to a player Character
+The Class Character stores it's buffs in a dictionary `self.buffs = {}  # dict Key: an instance of class Buff, Value: The turns it has left to be active, int`
+
+Whenever a buff is applied, the Character's `def add_buff(self, buff: Buff):` is called. It adds the buff to our self.buffs dictionary and calls the `_apply_buff` method.
+`    def _apply_buff(self, buff: Buff):
+        """ Add the buff to the character's stats"""
+        buff_attributes = buff.get_buffed_attributes()  # type: dict`
+It gets the Buff's buff_amounts dictionary, with all the unecessary (emptry) key/value pairs removed.
+
+`       # iterate through the buffed attributes and apply them to the character
+        for buff_type, buff_amount in buff_attributes.items():
+            if buff_type == "health":
+                self.max_health += buff_amount
+            elif buff_type == "mana":
+                self.max_mana += buff_amount
+            elif buff_type == "strength":
+                self.strength += buff_amount
+            elif buff_type == "armor":
+                self.armor += buff_amount`
 
 
