@@ -16,11 +16,11 @@ Using the class Buff from buffs.py, we create an instance of it to hold a specif
 Where name is the name of the buff, buff_stats_and_amounts is a list of tuples, each holding information about the stat we are about to increase and the amount we are about to increase it by - `[("health", 5), ("mana", 5), ("strength", 10)]` and the duration is the amount of turns that it will last for.
 
 Class Buff has a dictionary, which holds the amount each stat is increased by:
-`# this dictionary will hold the meaningful information of what buff we give`
-    `buff_amounts = {KEY_BUFF_TYPE_ARMOR: 0,`
-                    `KEY_BUFF_TYPE_STRENGTH: 0,`
-                    `KEY_BUFF_TYPE_HEALTH: 0,`
-                    `KEY_BUFF_TYPE_MANA: 0}  # type: dict`
+
+`buff_amounts = {KEY_BUFF_TYPE_ARMOR: 0,`
+                 `KEY_BUFF_TYPE_STRENGTH: 0,`
+                 `KEY_BUFF_TYPE_HEALTH: 0,`
+                 `KEY_BUFF_TYPE_MANA: 0}  # type: dict`
 
 Said dictionary is filled from the `def _manage_buff_types(self, buff_list: list):` function which is called in __init__.
 
