@@ -13,7 +13,7 @@ A little information about the database tables associated with saving a characte
 
 
 
-Saving a character is handled in the save_character.py module.
+## Saving a character is handled in the save_character.py module.
 Said module:
 
 1. Establishes a connection to the database and checks to see if the character we're trying to save already exists (has been saved).
