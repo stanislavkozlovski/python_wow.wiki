@@ -1,6 +1,6 @@
-# So you want to know how you character is saved, eh? Look no more!
+So you want to know how you character is saved, eh? Look no more!
 
-A little information about the database tables associated with saving a character before we jump into the process:
+# A little information about the database tables associated with saving a character before we jump into the process:
 * **[saved_character](https://github.com/Enether/python_wow/wiki/saved_character-DB-table)** holds the general information about a character and the IDs in the tables listed below that are associated with the character.
 
 * **saved_character_completed_quests** holds the names of the quests that the character has completed
